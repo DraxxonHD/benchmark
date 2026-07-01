@@ -27,7 +27,7 @@ int main()
 	CTimer* pTimerStart = new CTimer();
 	pTimerStart->StartTimer();
 
-	int length = 10000;
+	int length = 5000;
 	int sum = 0;
 	for (int i = 0; i < length; i++)
 	{
@@ -43,12 +43,12 @@ int main()
 
 	pTimerStart->PrintTime();
 	pTimerEnd->PrintTime();
-	CTimer rTimeDiff = pTimerEnd->operator-(pTimerStart);
+	CTimer& pTimeDiff = *pTimerEnd - *pTimerStart;
+	pTimeDiff.PrintTime();
 
-	rTimeDiff.PrintTime();
 	delete pTimerStart;
 	delete pTimerEnd;
-	delete &rTimeDiff;
+	delete &pTimeDiff;
 
 	return 0;
 }

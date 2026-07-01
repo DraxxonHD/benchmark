@@ -15,7 +15,7 @@ class CTimer
 		void StartTimer();
 		void PrintTime();
 
-		CTimer* operator-(CTimer* rhs);
+		CTimer& operator-(CTimer& rhs) const;
 	public:
 		static int constexpr s_STRING_BUFFER_SIZE = 255;
 

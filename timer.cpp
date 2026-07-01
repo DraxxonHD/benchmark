@@ -39,11 +39,11 @@ void CTimer::PrintTime()
 	delete pTimeStruct;
 }
 
-CTimer* CTimer::operator-(CTimer* rhs)
+CTimer& CTimer::operator-(CTimer& rhs) const
 {
 	//TODO:
-	//int TimeCode = this->m_pTimeCode - rhs->m_pTimeCode;
-	//return new CTimer(TimeCode);
+	int TimeCode = *m_pTimeCode - *rhs.m_pTimeCode;
+	return *new CTimer(TimeCode);
 	
 
 }
