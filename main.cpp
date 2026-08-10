@@ -4,26 +4,36 @@
 #include <chrono>
 #include <iostream>
 
-#include "timer.h"
+#include "benchmark.h"
+#include "types.h"
+using namespace types;
 
-int main()
+void TestFunction()
 {
-	CTimer& rTimer = *new CTimer();
-	
-	
 	int length = 5000;
 	int sum = 0;
-	rTimer.Start();
 	for (int i = 0; i < length; i++)
 	{
 		sum += i;
-		std::cout << sum << "\n";
-	
-	}
-	std::cout << "SUM: " << sum << "\n";
+		// print progress like x/length but in the same line
+		std::cout << "\rProgress: " << i + 1 << "/" << length << std::flush;
 
-	rTimer.Stop();
-	rTimer.PrintTime();
-	delete& rTimer;
+	}
+	std::cout << "\nSUM: " << sum << "\n";
+}
+
+int main()
+{
+	CBenchmark Benchmark;
+
+	const size_t numTimePoints = 5;
+	::times::exact_timepoint timePoints[numTimePoints];
+
+	for (size_t i = 0; i < numTimePoints; i++)
+	{
+		timePoints[i] = Benchmark.MeasureTime(TestFunction);
+	}
+
+
 	return 0;
 }

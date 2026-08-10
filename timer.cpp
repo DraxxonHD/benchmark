@@ -40,6 +40,11 @@ void CTimer::PrintTime()
 	std::cout << "Elapsed time: " << elapsedSeconds.count() << "." << elapsedNanoseconds.count() << " seconds" << std::endl;
 }
 
+exact_timepoint CTimer::GetTimePoint()
+{
+	return m_TimePoint;
+}
+
 CTimer& CTimer::operator-(CTimer& _rhs)
 {
 	nanoseconds timeDifference = GetTimeDifference(_rhs);

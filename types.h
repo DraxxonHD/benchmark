@@ -14,4 +14,17 @@ namespace types
 		using nanoseconds = std::chrono::nanoseconds;
 		using seconds = std::chrono::seconds;
 	}
+
+	// Functions
+	namespace functions
+	{
+		// template for function pointer types
+		template<typename T>
+		using function_ptr = T(*)();
+
+		//using function_ptr = void(*)();
+		//using function_void_ptr = void(*)();
+		//using function_int_ptr = int(*)();
+		//using function_float_ptr = float(*)();
+	}
 }
