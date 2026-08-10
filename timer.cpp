@@ -1,49 +1,59 @@
 #include "timer.h"
+#include <chrono>
 #include <iostream>
 
 CTimer::CTimer()
-	: m_pTimeCode(new time_t)
-	, m_Buffer(new char[s_STRING_BUFFER_SIZE])
+	: m_TimePoint()
 {
 }
 
-CTimer::CTimer(time_t _timecode)
-	: m_pTimeCode(new time_t(_timecode))
-	, m_Buffer(new char[s_STRING_BUFFER_SIZE])
+CTimer::CTimer(nanoseconds _nanoseconds)
+	: m_TimePoint(_nanoseconds)
 {
-}
-
-CTimer::CTimer(tm _timestruct)
-{
-	// TODO
 }
 
 CTimer::~CTimer()
 {
-	delete m_pTimeCode;
-	delete[] m_Buffer;
 }
 
-void CTimer::StartTimer()
+// Capture the current time
+void CTimer::Start()
 {
-	time(m_pTimeCode);
+	m_TimePoint = std::chrono::high_resolution_clock::now();
 }
 
+// Capture the current time and calculate the elapsed time since Start() was called
+void CTimer::Stop()
+{
+	// Get the current time and calculate the elapsed time since Start() was called
+	// Store the elapsed time as nanoseconds in m_TimePoint
+	auto now = std::chrono::high_resolution_clock::now();
+	auto elapsed = std::chrono::duration_cast<nanoseconds>(now - m_TimePoint);
+	m_TimePoint = exact_timepoint(elapsed);
+}
+
+// Print the elapsed time in seconds and nanoseconds
 void CTimer::PrintTime()
 {
-	//ConvertTimerToLocal();
-	// tm is a struct holding members like sec, min, hour and so on. We convert our TimeCode (a plain int) into a struct
-	tm* const pTimeStruct = new tm();
-	localtime_s(pTimeStruct, m_pTimeCode);
-	std::cout << pTimeStruct->tm_hour << ":" << pTimeStruct->tm_min << ":" << pTimeStruct->tm_sec << std::endl;
-	delete pTimeStruct;
+	seconds elapsedSeconds = ConvertNanoToSeconds(m_TimePoint.time_since_epoch());
+	nanoseconds elapsedNanoseconds = std::chrono::duration_cast<nanoseconds>(m_TimePoint.time_since_epoch()) - std::chrono::duration_cast<nanoseconds>(elapsedSeconds);
+	std::cout << "Elapsed time: " << elapsedSeconds.count() << "." << elapsedNanoseconds.count() << " seconds" << std::endl;
 }
 
-CTimer& CTimer::operator-(CTimer& rhs) const
+CTimer& CTimer::operator-(CTimer& _rhs)
 {
-	//TODO:
-	int TimeCode = *m_pTimeCode - *rhs.m_pTimeCode;
-	return *new CTimer(TimeCode);
-	
+	nanoseconds timeDifference = GetTimeDifference(_rhs);
+	CTimer* pNewTimer = new CTimer(timeDifference);
+	return *pNewTimer;
+}
 
+// Convert nanoseconds to seconds in format x.y where x is the number of seconds and y is the number of nanoseconds
+seconds CTimer::ConvertNanoToSeconds(std::chrono::nanoseconds _nanoseconds)
+{
+	return std::chrono::duration_cast<seconds>(_nanoseconds);
+}
+
+nanoseconds CTimer::GetTimeDifference(CTimer& _rhs)
+{
+	return std::chrono::duration_cast<nanoseconds>(_rhs.m_TimePoint - m_TimePoint);
 }

@@ -1,25 +1,27 @@
 #pragma once
-#include <time.h>
-// This whole class can probably be replaced with one simple namespace or static call to just print time
-// but subtracing times can be useful later 
+#include "types.h"
 class CTimer
 {
 	public:
 		CTimer();
-		CTimer(time_t _timecode);
-		CTimer(tm _timestruct);
+		CTimer(const CTimer& _rhs) = delete;
+		CTimer(nanoseconds _nanoseconds);
 
 		~CTimer();
 	
 	public:
-		void StartTimer();
+		void Start();
+		void Stop();
 		void PrintTime();
 
-		CTimer& operator-(CTimer& rhs) const;
 	public:
-		static int constexpr s_STRING_BUFFER_SIZE = 255;
+		CTimer& operator-(CTimer& _rhs);
 
 	private:
-		time_t* m_pTimeCode;
-		char* m_Buffer;
+		seconds ConvertNanoToSeconds(std::chrono::nanoseconds _nanoseconds);
+		nanoseconds GetTimeDifference(CTimer& _rhs);
+
+
+	private:
+		exact_timepoint m_TimePoint;
 };
