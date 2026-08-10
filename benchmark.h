@@ -3,7 +3,7 @@
 using namespace types;
 class CTimer;
 
-class CBenchmark
+ class CBenchmark
 {
 	public:
 		CBenchmark();

@@ -1,3 +1,4 @@
+#include <iostream>
 #include "benchmark.h"
 #include "timer.h"
 
@@ -14,7 +15,7 @@ CBenchmark::~CBenchmark()
 ::times::exact_timepoint CBenchmark::MeasureTime(types::functions::function_ptr<void> _function)
 {
 	m_pTimer->Start();
-
+	// NEVER CALL ANYTHING ELSE BETWEEN TIME MEASUREMENTS
 	// Call the function to be measured
 	_function();
 
